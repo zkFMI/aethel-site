@@ -11,8 +11,10 @@ python3 -m http.server 8000 --directory public
 ```
 
 English is at `/`, Japanese at `/ja/`. Fonts (Bricolage Grotesque, Inter,
-JetBrains Mono) are self-hosted under `static/fonts/`; nothing is fetched from
-a third party at runtime, there is no script, no tracking and no form.
+JetBrains Mono) are self-hosted under `static/fonts/`. The only third-party
+resource fetched at runtime is the Plausible analytics script (cookie-less
+page-view counting, the `PLAUSIBLE` snippet in `build.py`). There is no other
+script and no form.
 
 ## Layout
 

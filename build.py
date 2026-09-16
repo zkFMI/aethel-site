@@ -14,6 +14,12 @@ ZK = 'https://zkfmi.com/'
 AEMETH = 'https://aemeth.fi/'
 REPO = 'https://github.com/zkFMI/aethel'
 POC = REPO + '/blob/main/docs/ENTERPRISE_POC_JA.md'
+PLAUSIBLE = '''<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-PfZZhyeW5Asd-o0Xc-qIY.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>'''
 
 MARK = ('<svg viewBox="0 0 32 32" aria-hidden="true">'
         '<rect class="b" x="2" y="18" width="4" height="10" rx="1"/><rect class="b" x="8" y="13" width="4" height="15" rx="1"/>'
@@ -357,6 +363,7 @@ def render(lang):
 <link rel="icon" href="{p}favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{p}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}style.css">
+{PLAUSIBLE}
 </head>
 <body>
 <a class="skip" href="#main">{escape(d['skip'])}</a>
@@ -456,7 +463,7 @@ if __name__ == '__main__':
     (OUT / 'favicon.svg').write_text(favicon())
     (OUT / '.nojekyll').touch()
     (OUT / 'version.txt').write_text(os.environ.get('GITHUB_SHA', 'local-preview') + '\n')
-    (OUT / '404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Aethel</title><link rel="stylesheet" href="' + BASE + '/style.css"><main class="wrap" style="padding:6rem 0"><h1>Page not found</h1><p><a class="btn" href="' + BASE + '/">Return to Aethel</a></p></main></html>')
+    (OUT / '404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found — Aethel</title><link rel="stylesheet" href="' + BASE + '/style.css">' + PLAUSIBLE + '<main class="wrap" style="padding:6rem 0"><h1>Page not found</h1><p><a class="btn" href="' + BASE + '/">Return to Aethel</a></p></main></html>')
     (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + BASE + '/sitemap.xml\n')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join('<url><loc>' + BASE + q + '</loc></url>' for q in ('/', '/ja/')) + '</urlset>')
     print('Built Aethel English and Japanese pages → public/')
