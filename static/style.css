@@ -197,7 +197,7 @@ footer .end span{margin-right:auto}
 footer .end a:hover{color:var(--ink)}
 
 /* rails --------------------------------------------------------------- */
-.rails{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
 .rails .crate{font-family:var(--mono);font-size:.78rem;color:var(--ink-3);letter-spacing:.02em}
 .ports{margin-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .port{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:.5rem}

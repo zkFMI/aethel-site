@@ -33,15 +33,15 @@ def wm():
 COPY = {
  'en': {
   'title': 'Aethel — the payment stream is the receivable',
-  'description': 'Aethel turns a payment stream both parties have signed into a receivable that independent credit assessors, guarantors, liquidity providers and servicers act on with separately signed authority, and settles it through a settlement rail it does not own, zkFMI or any system that returns signed attestations, without holding the cash.',
+  'description': 'Aethel turns a payment stream both parties have signed into a receivable that independent credit assessors, guarantors, liquidity providers and servicers act on with separately signed authority, and settles it through a pluggable settlement rail it does not own—zkFMI, an attested rail, or the non-custodial EVM stablecoin rail (Circle USDC/EURC)—without holding the cash.',
   'nav': [('product', 'Product'), ('lifecycle', 'Lifecycle'), ('providers', 'Providers'), ('boundaries', 'Boundaries'), ('rails', 'Rails'), ('pilot', 'Pilot'), ('status', 'Status')],
   'eyebrow': 'Aethel · payment-stream receivables', 'by': 'by æmeth',
   'h1': 'The payment stream is the receivable.',
-  'lede': 'Aethel takes a payment stream that both parties have signed and turns it into a receivable that independent credit assessors, guarantors, liquidity providers and servicers can act on, each with its own signed authority. It settles through a settlement rail it does not own, zkFMI or any system that returns signed attestations, and never holds the cash.',
+  'lede': 'Aethel takes a payment stream that both parties have signed and turns it into a receivable that independent credit assessors, guarantors, liquidity providers and servicers can act on, each with its own signed authority. It settles through a settlement rail it does not own—zkFMI, an attested rail, or the non-custodial EVM stablecoin rail (Circle USDC/EURC)—and never holds the cash.',
   'cta': 'See the lifecycle', 'cta2': 'Enterprise PoC guide',
   'side_b': 'Built for the teams who run origination, credit, funding and servicing.',
   'side': 'Nothing here is a marketplace or a lender. Aethel is the state machine those teams plug their own providers into, and the record they can audit afterwards.',
-  'hero_note': ['Rust state machine', '13 crates', 'zkFMI or attested rail', 'Research implementation', 'Not audited'],
+  'hero_note': ['Rust state machine', '14 crates', '3 rails: zkFMI · Attested · EVM USDC/EURC', 'Hybrid PQC ready', 'Research implementation', 'Not audited'],
   'dg': {
     'stream_lbl': 'SIGNED PAYMENT STREAM', 'stream_id': 'strm-8f2c · v3', 'stream_sig': 'signed: obligor · creditor', 'stream_att': 'attested by StreamAttestor',
     'ticks': ['M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6'],
@@ -103,14 +103,15 @@ COPY = {
     ('Settlement with evidence', 'Issuance, releases and claims are verified by the settlement rail before the book moves. On zkFMI they become typed zkPI instructions that DeFMI settles; on the attested rail an operator-signed settlement is the witness. Aethel never advances on its own say-so.', 'teal'),
   ],
 
-  'rail_eb': 'Settlement rails', 'rail_h2': 'Two ports. Two rails shipped. The business crates depend on neither.',
-  'rail_p': 'Everything Aethel does not own is reached through two ports in the core: a settlement rail that vouches for backings and witnesses issuance, release and claim, and a qualification port that says who stands behind an anonymous line. The rail is chosen per deployment. The book, the artifacts and the tests are the same on either.',
+  'rail_eb': 'Settlement rails', 'rail_h2': 'Two ports. Three rails shipped. The business crates depend on none.',
+  'rail_p': 'Everything Aethel does not own is reached through two ports in the core: a settlement rail that vouches for backings and witnesses issuance, release and claim, and a qualification port that says who stands behind an anonymous line. The rail is chosen per deployment. The book, the artifacts and the tests are the same across all three.',
   'ports': [('SettlementRail', 'Is this guarantee or funding backing live? Does this witness settle exactly this issuance, release or claim?'), ('QualificationPort', 'Who stands behind this anonymous line, and does the proof bind to this decision and nothing else?')],
   'rails': [
-    ('zkFMI rail', 'aethel-defmi-host · aethel-dekyx', 'zkPI instructions settled by DeFMI, DeCCP holds for confidential cover, DeKYX presentations for anonymous qualification. Requires the hybrid signature suite, Ed25519 + ML-DSA-65.', 'blue'),
+    ('zkFMI rail', 'aethel-defmi-host · aethel-dekyx', 'zkPI instructions settled by DeFMI, DeCCP holds for confidential cover, DeKYX presentations for anonymous qualification (including unlinkable cohort Merkle VOLE-in-the-Head PQC). Requires the hybrid signature suite, Ed25519 + ML-DSA-65.', 'blue'),
     ('Attested rail', 'aethel-rail-attested', 'Operator-signed holds, reservations and settlements; issuer-signed qualification statements. Ed25519 only, and no zkFMI crate in its dependency graph. A conventional settlement system that can sign its records is enough.', 'teal'),
+    ('EVM Stablecoin rail', 'aethel-rail-evm-stablecoin', 'Non-custodial Zero-TVL Circle USDC/EURC settlement on Ethereum, Avalanche and Base via immutable StablecoinNettingRouter.sol (EIP-3009 v/r/s, EIP-712, FiatTokenV2_2 ERC-1271/Safe), formal 100% offset (ZeroTransferOffsetSettlement), parallel multi-RPC M-of-N finalized verification, hybrid Ed25519+ML-DSA-65 authority binding, fault-atomic two-phase commit and snapshot crash reconciliation.', 'amber'),
   ],
-  'rail_chips': ['nine business crates: no zkfmi, zkpi, defmi, deccp, dekyx or qomm in the normal dependency graph', 'signatures: Ed25519 by default, hybrid behind a cargo feature', 'a series policy may restrict which kinds of obligation it finances', 'switching rails changes the host, not the book'],
+  'rail_chips': ['nine business crates: no zkfmi, zkpi, defmi, deccp, dekyx or qomm in the normal dependency graph', 'signatures: Ed25519 by default, hybrid Ed25519+ML-DSA-65 behind a cargo feature', 'EVM rail: zero router TVL, zero owner/admin keys, crash-safe snapshot reconciliation', 'switching rails changes the host, not the book'],
 
   'pilot_eb': 'Enterprise PoC', 'pilot_h2': 'Run it with your own roles, your own keys, and the failures you expect.',
   'pilot_p': 'The PoC guide walks from a signed stream to settlement, lists the failure cases that must be refused, the evidence to keep and example acceptance criteria. Roles are separated by key even when one team plays all of them; otherwise the separation of authority cannot be tested.',
@@ -125,7 +126,7 @@ COPY = {
   'st_eb': 'Status and limits', 'st_h2': 'A research implementation, with the edges marked.',
   'limits': [
     'Not audited for production use.',
-    'Aethel is an embeddable state machine, not a server. The host application supplies authenticated APIs, persistence, concurrency control, key management, and a settlement rail and qualification port. The repository ships two of each: zkFMI (zkPI, DeFMI, DeCCP, DeKYX) and an attested rail backed by operator-signed records that depends on no zkFMI crate.',
+    'Aethel is an embeddable state machine, not a server. The host application supplies authenticated APIs, persistence, concurrency control, key management, and a settlement rail and qualification port. The repository ships three rails: zkFMI (zkPI, DeFMI, DeCCP, DeKYX), an attested rail backed by operator-signed records with no zkFMI crate dependency, and a non-custodial EVM stablecoin rail (Circle USDC/EURC via StablecoinNettingRouter.sol) with hybrid-PQ authority binding and snapshot crash reconciliation.',
     'Qualification is scope-pseudonymous, not issuer-unlinkable. Cross-issuer anti-Sybil policy is a governance decision outside the crate.',
     'Guarantee claims and releases are full-cover transitions; partial cover needs an extended state model.',
     'Legal assignment, perfection, tax, accounting and bankruptcy treatment of a receivable are outside the code and specific to each deployment.',
@@ -133,23 +134,22 @@ COPY = {
     'Passing the build gates is not a substitute for an independent cryptographic, financial, state-machine, host and integration audit.',
   ],
   'gates': ['cargo test --workspace --locked', 'cargo clippy --workspace --all-targets --locked -- -D warnings', 'cargo fmt --all -- --check', 'cargo build --workspace --release --locked', 'cargo tree -p aethel --edges normal   # no zkfmi, zkpi, defmi, deccp, dekyx'],
-  'gates_note': '# the four gates, on Linux with the locked dependency graph · last run 2026-09-13, rust 1.97, 74 tests',
-
+  'gates_note': '# the four gates, on Linux with the locked dependency graph · last run 2026-12-15, rust 1.97.1, 14 crates, 109 tests passed (+4 env-gated)',
   'f_tag': 'Payment streams, composed.',
-  'f_note': 'Aethel is a payment-stream receivables application that settles on zkFMI or on an attested rail, developed by',
+  'f_note': 'Aethel is a payment-stream receivables application that settles on zkFMI, an attested rail, or the non-custodial EVM stablecoin rail, developed by',
   'skip': 'Skip to content', 'lang': '日本語', 'lang_href': 'ja/', 'lang_code': 'ja', 'navlabel': 'Main',
  },
  'ja': {
   'title': 'Aethel — 支払の流れが、そのまま債権になる',
-  'description': 'Aethelは、両当事者が署名した支払ストリームを債権に変え、独立した与信評価者・保証者・資金供給者・回収管理者がそれぞれ署名した権限で関わる仕組みです。決済はAethelの外にある決済レールで行います。zkFMIでも、署名付きの記録を返す通常の決済システムでも構いません。Aethel自身は資金を保有しません。',
+  'description': 'Aethelは、両当事者が署名した支払ストリームを債権に変え、独立した与信評価者・保証者・資金供給者・回収管理者がそれぞれ署名した権限で関わる仕組みです。決済はAethelの外にある決済レール（zkFMI、署名付き記録を返す attested レール、または非カストディ EVM ステーブルコインレール）で行い、Aethel自身は資金を保有しません。',
   'nav': [('product', 'プロダクト'), ('lifecycle', '債権の流れ'), ('providers', '提供者の権限'), ('boundaries', '正本の所在'), ('rails', '決済レール'), ('pilot', '企業PoC'), ('status', '現状と限界')],
   'eyebrow': 'Aethel · 支払ストリーム債権', 'by': 'æmeth 開発',
   'h1': '支払の流れが、そのまま債権になる。',
-  'lede': 'Aethelは、両当事者が署名した支払ストリームを債権に変えます。独立した与信評価者・保証者・資金供給者・回収管理者が、それぞれ自分で署名した権限の範囲で関わります。決済はAethelの外にある決済レールで行います。zkFMIでも、署名付きの記録を返す通常の決済システムでも構いません。Aethel自身は資金を保有しません。',
+  'lede': 'Aethelは、両当事者が署名した支払ストリームを債権に変えます。独立した与信評価者・保証者・資金供給者・回収管理者が、それぞれ自分で署名した権限の範囲で関わります。決済はAethelの外にある決済レール（zkFMI、署名付き記録を返す attested レール、または非カストディ EVM ステーブルコインレール）で行い、Aethel自身は資金を保有しません。',
   'cta': '債権の流れを見る', 'cta2': '企業向けPoCガイド',
   'side_b': '債権の組成・与信・資金供給・回収を実際に担当するチームのために。',
   'side': 'ここにあるのは、マーケットプレイスでも貸し手でもありません。担当チームが自社の提供者を接続する状態機械であり、あとから監査できる記録です。',
-  'hero_note': ['Rust の状態機械', '13 クレート', 'zkFMI または attested レール', '研究実装', '監査未実施'],
+  'hero_note': ['Rust の状態機械', '14 クレート', '3 レール: zkFMI · attested · EVM USDC/EURC', 'ハイブリッド耐量子対応', '研究実装', '監査未実施'],
   'dg': {
     'stream_lbl': '署名済み支払ストリーム', 'stream_id': 'strm-8f2c · v3', 'stream_sig': '署名: 支払義務者 · 債権者', 'stream_att': 'StreamAttestor が証明',
     'ticks': ['M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6'],
@@ -211,14 +211,15 @@ COPY = {
     ('証跡と引き換えの決済', '発行・解放・請求は、Bookが動く前に決済レールが検証します。zkFMIでは型付きのzkPI指図になりDeFMIが決済し、attestedレールではオペレーターが署名した決済記録が証跡になります。Aethelが自分の判断だけで先へ進むことはありません。', 'teal'),
   ],
 
-  'rail_eb': '決済レール', 'rail_h2': '二つのポート。同梱するレールは二本。業務クレートはどちらにも依存しない。',
-  'rail_p': 'Aethelが持たないものには、コアの二つのポートを通してだけ触れます。裏付けを保証し、発行・解放・請求の証跡を出す決済レール。匿名の枠の背後に誰がいるかを答える資格確認ポート。レールは導入ごとに選び、Book・成果物・テストはどちらでも同じです。',
+  'rail_eb': '決済レール', 'rail_h2': '二つのポート。同梱するレールは三本。業務クレートはどれにも依存しない。',
+  'rail_p': 'Aethelが持たないものには、コアの二つのポートを通してだけ触れます。裏付けを保証し、発行・解放・請求の証跡を出す決済レール。匿名の枠の背後に誰がいるかを答える資格確認ポート。レールは導入ごとに選び、Book・成果物・テストは三本すべてで同じです。',
   'ports': [('SettlementRail', 'この保証や資金供給の裏付けは生きているか。この証跡は、まさにこの発行・解放・請求を決済したものか。'), ('QualificationPort', 'この匿名の枠の背後に誰がいるか。証明はこの判断だけに結び付いているか。')],
   'rails': [
-    ('zkFMI レール', 'aethel-defmi-host · aethel-dekyx', 'DeFMIが決済するzkPI指図、秘匿保証のためのDeCCP hold、匿名資格確認のためのDeKYX提示。署名はEd25519 + ML-DSA-65のhybridが必須です。', 'blue'),
+    ('zkFMI レール', 'aethel-defmi-host · aethel-dekyx', 'DeFMIが決済するzkPI指図、秘匿保証のためのDeCCP hold、匿名資格確認のためのDeKYX提示（非連結コホート Merkle VOLE-in-the-Head 耐量子提示を含む）。署名はEd25519 + ML-DSA-65のhybridが必須です。', 'blue'),
     ('attested レール', 'aethel-rail-attested', 'オペレーター署名のhold・reservation・settlementと、発行者署名の資格表明。Ed25519のみで、依存グラフにzkFMIのクレートはありません。記録に署名できる通常の決済システムがあれば足ります。', 'teal'),
+    ('EVM ステーブルコインレール', 'aethel-rail-evm-stablecoin', 'Ethereum / Avalanche / Base 上の Circle USDC/EURC を不変・Zero-TVL の StablecoinNettingRouter.sol（EIP-3009 v/r/s、EIP-712、FiatTokenV2_2 ERC-1271/Safe）で決済。100%相殺時の ZeroTransferOffsetSettlement、マルチ RPC M-of-N finalized 検証、ハイブリッド Ed25519+ML-DSA-65 権限束縛、2段階コミットとスナップショット復旧を実装。', 'amber'),
   ],
-  'rail_chips': ['業務クレート9個の通常依存グラフに zkfmi・zkpi・defmi・deccp・dekyx・qomm なし', '署名: 既定はEd25519。hybridはcargo featureで追加', 'シリーズの方針で、扱う支払義務の種類を限定できる', 'レールを替えて変わるのはホストであって、Bookではない'],
+  'rail_chips': ['業務クレート9個の通常依存グラフに zkfmi・zkpi・defmi・deccp・dekyx・qomm なし', '署名: 既定はEd25519。hybrid（Ed25519+ML-DSA-65）はcargo featureで追加', 'EVM レール: ルーター TVL ゼロ・管理者鍵ゼロ・クラッシュ復旧照合つき', 'レールを替えて変わるのはホストであって、Bookではない'],
 
   'pilot_eb': '企業向けPoC', 'pilot_h2': '自社の役割と鍵で動かし、想定する失敗をぶつける。',
   'pilot_p': 'PoCガイドは、署名済みストリームから決済までの最小シナリオ、拒否されなければならない失敗系、保存すべき証拠、受入基準の例を示します。一つのチームが全役割を演じる場合でも、鍵は役割ごとに分けます。分けなければ権限分離を検証できないからです。',
@@ -233,7 +234,7 @@ COPY = {
   'st_eb': '現状と限界', 'st_h2': '研究実装。境界は明記してある。',
   'limits': [
     '本番利用に向けた監査は未実施です。',
-    'Aethelは組み込み可能な状態機械であり、サーバーではありません。認証済みAPI、永続化、同時実行制御、鍵管理、そして決済レールと資格確認ポートはホストアプリケーションが用意します。リポジトリには2組が入っています。zkFMI（zkPI・DeFMI・DeCCP・DeKYX）と、オペレーターの署名付き記録を証跡にする、zkFMIに依存しないattestedレールです。',
+    'Aethelは組み込み可能な状態機械であり、サーバーではありません。認証済みAPI、永続化、同時実行制御、鍵管理、そして決済レールと資格確認ポートはホストアプリケーションが用意します。リポジトリには3本のレールが入っています。zkFMI（zkPI・DeFMI・DeCCP・DeKYX）、オペレーター署名付き記録を証跡にする zkFMI 非依存の attested レール、およびハイブリッド耐量子権限束縛とスナップショット復旧を備えた非カストディ EVM ステーブルコインレール（Circle USDC/EURC、StablecoinNettingRouter.sol）です。',
     '資格確認はスコープ内の仮名性であり、発行者間の非連結性はありません。発行者をまたぐSybil対策はクレートの外のガバナンス判断です。',
     '保証請求と解放は全額を対象とする遷移です。部分保証には拡張した状態モデルが必要です。',
     '債権譲渡の法的効力、対抗要件、税務、会計、倒産時の取扱いはコードの外にあり、導入ごとに定めます。',
@@ -241,10 +242,10 @@ COPY = {
     'ビルドの4ゲートに通ることは、暗号・金融・状態機械・ホスト・接続の独立した監査の代わりになりません。',
   ],
   'gates': ['cargo test --workspace --locked', 'cargo clippy --workspace --all-targets --locked -- -D warnings', 'cargo fmt --all -- --check', 'cargo build --workspace --release --locked', 'cargo tree -p aethel --edges normal   # zkfmi, zkpi, defmi, deccp, dekyx なし'],
-  'gates_note': '# 4つのゲート。Linux、固定した依存グラフで · 最終実行 2026-09-13、rust 1.97、74テスト',
+  'gates_note': '# 4つのゲート。Linux、固定した依存グラフで · 最終実行 2026-12-15、rust 1.97.1、14 クレート、109 テスト合格（+4 環境依存）',
 
   'f_tag': '支払ストリームを、組み合わせる。',
-  'f_note': 'Aethelは、zkFMIでもattestedレールでも決済できる支払ストリーム債権アプリケーションです。開発:',
+  'f_note': 'Aethelは、zkFMI・attested レール・非カストディ EVM ステーブルコインレールで決済できる支払ストリーム債権アプリケーションです。開発:',
   'skip': '本文へ移動', 'lang': 'EN', 'lang_href': '../', 'lang_code': 'en', 'navlabel': 'メイン',
  },
 }
