@@ -89,7 +89,7 @@ COPY = {
   'rail_eb': 'Three Settlement Options', 'rail_h2': 'Use the payment rail your treasury already runs on.',
   'rail_p': 'Contract rules stay decoupled from money movement across vaults, zkFMI, or banks.',
   'rails': [
-   ('USDC & EURC Vault Settlement', 'Ethereum, Avalanche & Base', 'Settles advances and collections directly between custody vaults via zkFMI’s zero-balance router.', 'Stablecoin rail on zkfmi.com', ZK + '#netting', 'amber'),
+   ('USDC & EURC Vault Settlement', 'Ethereum, Avalanche & Base', 'Settles advances and collections directly between custody vaults via zkFMI’s zero\u2011balance router.', 'Stablecoin rail on zkfmi.com', ZK + '#netting', 'amber'),
    ('zkFMI Confidential Settlement', 'Private & Post-Quantum', 'Settles payments and guarantee reserves on zkFMI with full counterparty and pricing privacy.', 'zkFMI Technology', ZK + 'technology.html', 'blue'),
    ('Existing Bank & ERP Rails', 'Zero Blockchain Required', 'Connects to core banking or ERP via digitally signed settlement and reserve confirmations.', 'Integration Spec (GitHub)', REPO, 'teal'),
   ],
@@ -106,7 +106,7 @@ COPY = {
    ('03 · Connect Sandbox Rail', 'Test with USDC/EURC testnets, local zkFMI, or a bank sandbox adapter.'),
   ],
   'pilot_a': 'Explore zkFMI Pilots', 'pilot_b': 'Pilot Guide (GitHub)', 'pilot_c': 'View Source on GitHub',
-  'gate_h3': 'Open Source & Pre-Audit Transparency',
+  'gate_h3': 'Open Source & Audits',
   'gate_p': 'Open-source Rust with no token and zero custody. Pilots use sample data and sandboxes; third-party security audits precede live funds.',
 
   'f_tag': 'Turn recurring payment contracts into financeable assets.',
@@ -156,16 +156,16 @@ COPY = {
    ('05', '回収・サービシング', '入金・延滞・デフォルトを二重計上なく記録します。', 'teal'),
   ],
   'sor_title': 'データと資金の保管場所',
-  'sor_body': 'KYC/KYB はコンプライアンス事業者、資金と保証枠は銀行・カストディ口座にとどまります。Aethel は承認履歴とハッシュのみを保持します。',
+  'sor_body': 'KYC/KYB はコンプライアンス事業者、資金と保証枠は銀行・カストディ口座に保管。Aethel は承認履歴とハッシュのみを記録します。',
 
   'life_eb': '債権が動く5つのステップ', 'life_h2': '契約登録から完済・保証履行まで、5段階の明確なルール。',
   'life_p': '必要な署名と着金確認が揃わない限り、次の段階へは進みません。',
   'stages': [
-   ('01', '契約の登録', '双方の署名を確認し、引受条件に沿って契約を登録。', '旧版流用・二重登録をブロック。'),
-   ('02', '与信承認と保証', '期限内の与信承認と、必要に応じた保証枠を付与。', '期限切れ・無権限承認をブロック。'),
-   ('03', '資金供給と発行', '元本内で条件確定し、着金確認後に債権を有効化。', '過剰調達・着金前発行をブロック。'),
-   ('04', '回収管理', '定期入金・延滞・遅延解消を順次記録。', '二重計上・権限外更新をブロック。'),
-   ('05', '完済・保証請求', '全額入金でクローズ、不払い確定で保証請求へ。', '未確認請求・早期解除をブロック。'),
+   ('01', '契約の登録', '双方の署名を確認し、引受条件に沿って契約を登録。', '旧版流用・二重登録を防止。'),
+   ('02', '与信承認と保証', '期限内の与信承認と、必要に応じた保証枠を付与。', '期限切れ・無権限承認を防止。'),
+   ('03', '資金供給と発行', '元本内で条件確定し、着金確認後に債権を有効化。', '過剰調達・着金前発行を防止。'),
+   ('04', '回収管理', '定期入金・延滞・遅延解消を順次記録。', '二重計上・権限外更新を防止。'),
+   ('05', '完済・保証請求', '全額入金でクローズ、不払い確定で保証請求へ。', '未確認請求・早期解除を防止。'),
   ],
 
   'rail_eb': '3つの決済手段', 'rail_h2': 'いまお使いの銀行口座にも、ステーブルコインにも対応。',
@@ -188,7 +188,7 @@ COPY = {
    ('03 · テスト決済ルート接続', 'USDC/EURC テストネット、zkFMI、または銀行サンドボックスで試します。'),
   ],
   'pilot_a': 'zkFMI パイロット案内', 'pilot_b': 'パイロット手順書（GitHub）', 'pilot_c': 'GitHub リポジトリ',
-  'gate_h3': 'オープンソース公開と第三者監査',
+  'gate_h3': 'オープンソースと第三者監査',
   'gate_p': '独自トークンなし・資金不保持のオープンソース（Rust）。検証は匿名データとテスト環境限定で、本番前に第三者監査を実施します。',
 
   'f_tag': '継続的な支払契約を、資金調達できる債権へ。',
