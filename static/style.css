@@ -1,18 +1,18 @@
 @charset "UTF-8";
-/* Aethel — one stylesheet. Cool institutional paper, ink, ultramarine (decisions), amber (cover), teal (settled). */
+/* Aethel — one stylesheet. Architectural cool paper, deep ink, and one restrained navy accent. */
 
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:300 800;font-display:swap;src:url(fonts/bricolage.woff2) format("woff2")}
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/jetbrains-mono.woff2) format("woff2")}
 
 :root{
-  --bg:#f7f8fa;--bg-2:#eef1f5;--bg-3:#e4e9f0;--card:#ffffff;
-  --ink:#0f1722;--ink-2:#3b4959;--ink-3:#6b7a8c;--line:#d8dfe7;--line-2:#c4cdd8;
-  --blue:#2743c9;--blue-2:#1d33a0;--blue-soft:rgba(39,67,201,.08);
-  --amber:#b0611a;--amber-soft:rgba(176,97,26,.10);
-  --teal:#0c8c73;--teal-soft:rgba(12,140,115,.10);
-  --red:#c0392b;
-  --night:#0e1622;--night-2:#141e2c;--night-line:#26344a;--night-fg:#e8eef4;--night-fg-2:#aab7c5;--night-blue:#9bb0ff;--night-red:#ff8a80;
+  --bg:#fafafa;--bg-2:#f2f4f7;--bg-3:#e6e9ef;--card:#ffffff;
+  --ink:#101317;--ink-2:#47505c;--ink-3:#737d8c;--line:#e2e6ec;--line-2:#cbd2dc;
+  --blue:#1e3a8a;--blue-2:#172c6b;--blue-soft:rgba(30,58,138,.06);
+  --amber:#47505c;--amber-soft:#f7f8fa;
+  --teal:#1e3a8a;--teal-soft:rgba(30,58,138,.06);
+  --red:#737d8c;
+  --night:#101317;--night-2:#171b22;--night-line:#282f3a;--night-fg:#eef1f5;--night-fg-2:#a2abb8;--night-blue:#cbd5e1;--night-red:#94a3b8;
   --disp:"Bricolage Grotesque","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue","Hiragino Sans","Noto Sans JP",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -81,18 +81,16 @@ html[lang=ja] body,html[lang=ja] p{line-height:1.88}
 .diagram .t-mute{font-size:11px;fill:var(--ink-3)}
 .diagram .panel{fill:var(--bg);stroke:var(--line);stroke-width:1}
 .diagram .card{fill:#fff;stroke:var(--line-2);stroke-width:1}
-.diagram .bar{fill:var(--blue);opacity:.85}
+.diagram .bar{fill:var(--ink);opacity:.82}
 .diagram .axis{stroke:var(--line-2);stroke-width:1}
 .diagram .tick{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
-.diagram .tag{fill:var(--blue-soft)}.diagram .tag-t{font-family:var(--mono);font-size:9.5px;fill:var(--blue);letter-spacing:.04em}
-.diagram .att-blue{fill:var(--blue-soft);stroke:var(--blue);stroke-width:1}
-.diagram .att-amber{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1}
-.diagram .att-teal{fill:var(--teal-soft);stroke:var(--teal);stroke-width:1}
-.diagram .c-blue{fill:var(--blue)}.diagram .c-amber{fill:var(--amber)}.diagram .c-teal{fill:var(--teal)}.diagram .c-red{fill:var(--red)}
+.diagram .tag{fill:var(--bg-2)}.diagram .tag-t{font-family:var(--mono);font-size:9.5px;fill:var(--ink-2);letter-spacing:.04em}
+.diagram .att-blue,.diagram .att-amber,.diagram .att-teal{fill:#fff;stroke:var(--line-2);stroke-width:1}
+.diagram .c-blue,.diagram .c-amber{fill:var(--ink-3)}.diagram .c-teal{fill:var(--blue)}.diagram .c-red{fill:var(--line-2)}
 .diagram .arrow{fill:none;stroke:var(--ink-3);stroke-width:1.3}
-.diagram .arrow-teal{fill:none;stroke:var(--teal);stroke-width:1.4}
+.diagram .arrow-teal{fill:none;stroke:var(--blue);stroke-width:1.3}
 .diagram .sig{font-family:var(--mono);font-size:9.5px;fill:var(--ink-3)}
-.diagram .seal{fill:none;stroke:var(--teal);stroke-width:1.4}
+.diagram .seal{fill:none;stroke:var(--ink-2);stroke-width:1.3}
 .diagram-list{display:none}
 
 /* sections & grids ----------------------------------------------------- */
@@ -110,13 +108,13 @@ html[lang=ja] body,html[lang=ja] p{line-height:1.88}
 .cardx{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem 1.4rem;display:flex;flex-direction:column;gap:.65rem}
 .cardx .kicker{font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .cardx p{margin:0;color:var(--ink-2);font-size:.93rem}
-.cardx .num{font-family:var(--mono);font-size:.78rem;color:var(--blue)}
-.cardx.blue{border-top:3px solid var(--blue)}.cardx.amber{border-top:3px solid var(--amber)}.cardx.teal{border-top:3px solid var(--teal)}
+.cardx .num{font-family:var(--mono);font-size:.78rem;color:var(--ink-3)}
+.cardx.blue,.cardx.amber,.cardx.teal{border-top:1px solid var(--line)}
 .cardx .more{margin-top:auto;padding-top:.8rem;font-size:.88rem;font-weight:500;color:var(--blue);align-self:flex-start}
 .cardx .more:hover{text-decoration:underline}
 
-.sor-strip{margin-top:1.5rem;padding:1.3rem 1.5rem;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:1.5rem;align-items:baseline}
-.sor-strip b{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.sor-strip{margin-top:1.5rem;padding:1.3rem 1.5rem;background:var(--bg-2);border:1px solid var(--line);border-left:2px solid var(--ink);border-radius:10px;display:grid;grid-template-columns:minmax(0,180px) 1fr;gap:1.5rem;align-items:baseline}
+.sor-strip b{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .sor-strip p{margin:0;color:var(--ink-2);font-size:.94rem}
 
 /* lifecycle ------------------------------------------------------------ */
@@ -131,7 +129,7 @@ html[lang=ja] body,html[lang=ja] p{line-height:1.88}
 .rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
 .ports{margin-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
 .port{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:1.25rem 1.4rem;display:flex;flex-direction:column;gap:.45rem}
-.port b{font-family:var(--mono);font-size:.8rem;color:var(--blue);font-weight:600}
+.port b{font-family:var(--mono);font-size:.8rem;color:var(--ink);font-weight:600}
 .port p{margin:0;color:var(--ink-2);font-size:.92rem}
 
 /* pilot & governance gate ---------------------------------------------- */
