@@ -32,166 +32,170 @@ def wm():
 
 COPY = {
  'en': {
-  'title': 'Aethel · Turn Recurring Payment Contracts into Financeable Assets',
-  'description': 'Aethel lets independent credit assessors, guarantors, funders, and servicers collaborate to finance recurring payment contracts across B2B, payroll, and B2C while cash moves directly through your bank or stablecoin vaults.',
-  'nav': [('roles', 'Five Roles'), ('lifecycle', 'How It Moves'), ('rails', 'Settlement Options'), ('pilot', 'Run a Pilot')],
-  'eyebrow': 'Aethel · Recurring Receivables Infrastructure', 'by': 'by æmeth',
-  'h1': 'Turn recurring payment contracts into financeable assets.',
-  'lede': 'Independent credit assessors, guarantors, funders, and servicers collaborate on any recurring payment contract while Aethel never touches cash.',
-  'cta': 'See Settlement Options', 'cta2': 'Run a Pilot',
-  'side_b': 'B2B contracts, payroll streams, and B2C recurring payments.',
-  'side': 'Supplier schedules, monthly payroll, or B2C rent and subscriptions. Specialists split credit, guarantees, and funding while cash moves direct.',
-  'hero_note': ['Never Holds Cash', 'Five Independent Roles', 'Works With Banks or USDC', 'Post-Quantum Ready'],
+  'title': 'Aethel · Payment-Stream Receivables & Risk Structuring',
+  'description': 'Aethel models signed payment streams with accrued/paid tracking, fractional units, configurable loss layers, credit guarantees, and transfer handoffs without holding cash.',
+  'nav': [('roles', 'Structuring'), ('lifecycle', 'Lifecycle'), ('rails', 'Markets & Rails'), ('pilot', 'Pilot')],
+  'eyebrow': 'Aethel · Payment-Stream Receivables', 'by': 'by æmeth',
+  'h1': 'Turn signed payment streams into structured receivables.',
+  'lede': 'Aethel tracks accrued and paid stream states, models fractional units and configurable loss layers, and verifies credit, guarantee, and funding evidence without holding cash.',
+  'cta': 'Markets & Settlement', 'cta2': 'Run a Pilot',
+  'side_b': 'Potential uses: B2B contracts, payroll obligations, leases, and subscriptions.',
+  'side': 'Model fractional units, configurable loss layers (first loss, pari passu, excess), and optional guarantee backing across separately authorized providers.',
+  'hero_note': ['Signed Payment Streams', 'Units & Loss Layers', 'Transfer Handoffs', 'No Protocol Token'],
   'dg': {
-   's1_lbl': '01 · RECURRING PAYMENT CONTRACT', 's1_sub': 'Payer + Payee · 6-Month Schedule',
-   'ticks': ['M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6'],
-   's1_tag': 'Both parties sign · Blocks duplicates', 's1_note': 'Agreed schedule with tamper-proof history',
-   's2_lbl': '02 · INDEPENDENT APPROVALS', 's2_sub': 'Separate specialists · Scoped keys',
+   's1_lbl': '01 · SIGNED PAYMENT STREAM', 's1_sub': 'Potential uses · B2B · Payroll · B2C',
+   's1_from': 'Payer', 's1_to': 'Payee', 's1_wave': 'Accrued & paid amounts · t₀ → T',
+   's1_tag': 'Versioned state · Replay checks',
+   's1_note': 'Signed state updates & event commitments',
+   's2_lbl': '02 · RECEIVABLE STRUCTURING', 's2_sub': 'Configurable units & selectable loss layers',
    's2_items': [
-    ('Credit Check', 'Time-limited credit approval', 'Assessor', 'blue'),
-    ('Guarantee', 'Loss cover · Amount stays private', 'Guarantor', 'amber'),
-    ('Funding', 'Advances cash within contract cap', 'Funder', 'teal'),
+    ('Excess', 'Coverage above prior loss layers', 'Optional layer', 'teal'),
+    ('Pari Passu', 'Equal-ranking loss allocation', 'Optional layer', 'blue'),
+    ('First Loss', 'Initial loss absorption layer', 'Optional layer', 'amber'),
    ],
-   's3_lbl': '03 · DIRECT SETTLEMENT',
-   's3_top': 'Your Payment Rail', 's3_top_sub': 'USDC & EURC · zkFMI · Banks',
-   's3_mid': 'Payment Confirmed', 's3_mid_sub': 'Updates after funds clear',
-   's3_ok': 'Paid in full → Closed', 's3_def': 'Unpaid → Guarantee claim',
-   'cap': 'Aethel tracks contract approvals and payment status. All cash, guarantees, and KYC/KYB records stay with your banks and providers.',
+   's2_note': 'Capped fractional units (TokenSeries) · Optional guarantee backing',
+   's3_lbl': '03 · TRANSFERS & SERVICING',
+   's3_top': 'Transfer Handoff', 's3_top_sub': 'Bilateral · QOMM · OCLOB · External',
+   's3_mid': 'Installment Check', 's3_mid_sub': 'Verify payment & settlement evidence',
+   's3_ok': 'Redemption met → Burn request', 's3_def': 'Attested default → Guarantee claim',
+   'cap': 'Aethel models fractional receivable units, optional loss layers, and guarantee commitments. External ledgers and venues execute asset transfers and trades.',
   },
   'dg_list': [
-   ('Recurring Payment Contract', 'Payer and payee sign an agreed payment schedule (B2B, payroll, or B2C), preventing outdated versions or double-financing of the same contract.'),
-   ('Independent Approvals', 'Separate specialists approve credit, commit loss guarantees, and offer funding strictly for that specific contract.'),
-   ('Direct Settlement', 'Advances, collections, and guarantee claims update only after verified settlement on USDC & EURC vaults, zkFMI, or bank rails.'),
+   ('Signed Payment Stream', 'An authorized stream attestor signs versioned accrued and paid states across potential B2B, payroll, or B2C contracts.'),
+   ('Receivable Structuring', 'Configure capped fractional units, selectable loss layers (first loss, pari passu, excess), and optional credit guarantees.'),
+   ('Transfers & Servicing', 'Hand off secondary transfers to external venues, reconcile installment payments, and validate guarantee claims on attested defaults.'),
   ],
 
-  'roles_eb': 'Five Independent Roles', 'roles_h2': 'Every specialist holds only the authority their job requires.',
-  'roles_p': 'Role-scoped keys separate underwriting, guarantees, funding, and servicing. One institution can still hold multiple roles with separate keys.',
+  'roles_eb': 'Structuring & Capabilities', 'roles_h2': 'Five operational stages supported by six separately authorized capabilities.',
+  'roles_p': 'Scoped provider keys separate stream attestation, credit assessment, guarantees, funding quotes, servicing, and credential issuance.',
   'roles': [
-   ('01', 'Contract Verification', 'Verifies both signatures on the latest schedule and blocks duplicate registration.', 'blue'),
-   ('02', 'Credit Assessment', 'Issues time-limited credit approval tied to one contract version.', 'blue'),
-   ('03', 'Confidential Guarantee', 'Commits reserve-backed loss cover, with optional privacy on guarantee size.', 'amber'),
-   ('04', 'Funding', 'Submits executable financing offers capped at remaining principal.', 'teal'),
-   ('05', 'Collection & Servicing', 'Logs payments, arrears, and defaults safely without double-counting.', 'teal'),
+   ('01', 'Stream Attestation', 'An authorized StreamAttestor signs versioned stream states; Aethel rejects duplicate IDs within the book.', 'blue'),
+   ('02', 'Credit Assessment', 'CreditAssessors attach time-limited signed decisions bound to one receivable context.', 'blue'),
+   ('03', 'Loss Layers & Cover', 'Configures optional FirstLoss, PariPassu, or Excess layers with Guarantor facility backing.', 'amber'),
+   ('04', 'Units & Funding', 'Defines capped fractional TokenSeries, emits SupplyIntents to external ledgers, and verifies funding quotes.', 'teal'),
+   ('05', 'Transfers & Servicing', 'Validates transfer restrictions and venue handoffs, reconciles installments, and records attested defaults.', 'teal'),
   ],
-  'sor_title': 'Where Your Data Stays',
-  'sor_body': 'KYC/KYB records stay with your compliance provider; cash and reserves stay in your bank or vault. Aethel stores only approvals and hashes.',
+  'sor_title': 'Record Boundaries',
+  'sor_body': 'Aethel records receivable state, provider decisions, guarantees, and servicing evidence. Selected rails hold authoritative balances and title; qualification providers retain identity records.',
 
-  'life_eb': 'How a Receivable Moves', 'life_h2': 'Five clear stages from signed contract to final payout.',
-  'life_p': 'Each stage advances only on verified signatures and settlement confirmations.',
+  'life_eb': 'Receivable Lifecycle', 'life_h2': 'Five stages from signed stream to redemption or claim.',
+  'life_p': 'Each transition verifies required provider signatures, bounds, and rail receipts.',
   'stages': [
-   ('01', 'Register Contract', 'Verify payer and payee signatures and enroll the schedule.', 'Blocks outdated versions & duplicates.'),
-   ('02', 'Approve & Insure', 'Attach valid credit approval and optional loss guarantee.', 'Blocks expired approvals & revoked keys.'),
-   ('03', 'Fund & Issue', 'Match offers within principal and activate once cash clears.', 'Blocks over-borrowing & unfunded issues.'),
-   ('04', 'Collect', 'Record scheduled payments, arrears, or cures over the term.', 'Blocks duplicate payouts & stray updates.'),
-   ('05', 'Close or Claim', 'Close on full repayment, or trigger guarantee claim on default.', 'Blocks unverified claims & early release.'),
+   ('01', 'Register Stream', 'Record attestor-signed accrued and paid stream state.', 'Rejects duplicate IDs in book.'),
+   ('02', 'Structure Risk', 'Attach credit decision, loss layer, and guarantee cover.', 'Rejects expired or revoked keys.'),
+   ('03', 'Authorize Units', 'Verify funding quote and emit capped mint SupplyIntents.', 'Rejects mints above cap.'),
+   ('04', 'Circulate & Service', 'Hand off venue transfers and reconcile installments.', 'Checks transfer restrictions.'),
+   ('05', 'Redeem or Claim', 'Emit burn requests on payoff, or full-cover guarantee claims.', 'Requires verified rail evidence.'),
   ],
 
-  'rail_eb': 'Three Settlement Options', 'rail_h2': 'Use the payment rail your treasury already runs on.',
-  'rail_p': 'Contract rules stay decoupled from money movement across vaults, zkFMI, or banks.',
+  'rail_eb': 'Markets & Settlement', 'rail_h2': 'Decoupled from trading venues and settlement rails.',
+  'rail_p': 'Aethel connects to external venues and settlement rails through explicit host ports.',
   'rails': [
-   ('USDC & EURC Vault Settlement', 'Ethereum, Avalanche & Base', 'Settles advances and collections directly between custody vaults via zkFMI’s zero\u2011balance router.', 'Stablecoin rail on zkfmi.com', ZK + '#netting', 'amber'),
-   ('zkFMI Confidential Settlement', 'Private & Post-Quantum', 'Settles payments and guarantee reserves on zkFMI with full counterparty and pricing privacy.', 'zkFMI Technology', ZK + 'technology.html', 'blue'),
-   ('Existing Bank & ERP Rails', 'Zero Blockchain Required', 'Connects to core banking or ERP via digitally signed settlement and reserve confirmations.', 'Integration Spec (GitHub)', REPO, 'teal'),
+   ('zkFMI Host & Venues', 'DeFMI · DeCCP · Distribution Handoff', 'The DeFMI host verifies receivable issuance and full\u2011cover guarantee settlements; distribution hands off to bilateral, QOMM, OCLOB, or external venues.', 'zkFMI Technology', ZK + 'technology.html', 'blue'),
+   ('USDC & EURC EVM Adapter', 'Separate DeCCP Adapter', 'DeCCP provides a separate EVM stablecoin settlement adapter; connecting it to Aethel advances and repayments requires application integration.', 'EVM adapter on zkfmi.com', ZK + '#netting', 'amber'),
+   ('Attested Bank & ERP Rail', 'Operator-Signed Evidence', 'The attested rail verifies operator-signed reservation and settlement evidence; bank and ERP connectors are deployment-specific.', 'Integration Spec (GitHub)', REPO, 'teal'),
   ],
   'ports': [
-   ('Settlement Confirmation', 'Verifies active guarantee reserves and confirmed cash movement on your chosen rail.'),
-   ('Eligibility Check', 'Verifies role compliance without storing raw KYC/KYB documents in Aethel.'),
+   ('SettlementRail Port', 'Verifies guarantee backing and settlement receipts for issuance, release, and guarantee claims.'),
+   ('QualificationPort', 'Checks scoped eligibility via DeKYX or issuer-signed statements without storing legal names in Aethel.'),
   ],
 
-  'pilot_eb': 'Run a Pilot', 'pilot_h2': 'Test every role and payment flow in a safe sandbox.',
-  'pilot_p': 'Verify role separation, guardrails, and rail adapters before production.',
+  'pilot_eb': 'Run a Pilot', 'pilot_h2': 'Evaluate stream structuring and ports in a controlled sandbox.',
+  'pilot_p': 'Test role separation, loss layers, supply caps, and rail adapters with synthetic data.',
   'steps': [
-   ('01 · Assign Role Keys', 'Issue separate signing keys for credit, guarantee, funding, and servicing.'),
-   ('02 · Verify Flows & Guardrails', 'Run end-to-end payouts and confirm expired or duplicate actions are blocked.'),
-   ('03 · Connect Sandbox Rail', 'Test with USDC/EURC testnets, local zkFMI, or a bank sandbox adapter.'),
+   ('01 · Structure a Stream', 'Register a test stream with fractional units, selectable loss layers, and optional guarantees.'),
+   ('02 · Verify Guardrails', 'Run issuance, installment checks, and transfer handoffs; confirm invalid transitions fail.'),
+   ('03 · Connect Test Rail', 'Evaluate with the DeFMI host, attested test rail, or a custom application adapter.'),
   ],
   'pilot_a': 'Explore zkFMI Pilots', 'pilot_b': 'Pilot Guide (GitHub)', 'pilot_c': 'View Source on GitHub',
-  'gate_h3': 'Open Source & Audits',
-  'gate_p': 'Open-source Rust with no token and zero custody. Pilots use sample data and sandboxes; third-party security audits precede live funds.',
+  'gate_h3': 'Research Status & Audits',
+  'gate_p': 'Research software for controlled evaluation; do not use real assets. Independent production-security audits are pending, and live deployment requires legal and operational review.',
 
-  'f_tag': 'Turn recurring payment contracts into financeable assets.',
+  'f_tag': 'Programmable payment-stream receivables & risk structuring.',
   'f_note': 'Aethel is built by',
   'skip': 'Skip to content', 'lang': '日本語', 'lang_href': 'ja/', 'lang_code': 'ja', 'navlabel': 'Main',
  },
  'ja': {
-  'title': 'Aethel · 継続的な支払契約を、資金調達できる債権へ',
-  'description': 'Aethel（エーテル）は、B2B 取引、給与支払い、B2C 定期支払などあらゆる継続的な支払契約を資金調達可能な債権に変えるソフトウェアです。与信審査・信用保証・資金供給・回収を別々の専門機関が安全に分担でき、資金は既存の口座間で直接決済されます。',
-  'nav': [('roles', '5つの役割'), ('lifecycle', '取引の流れ'), ('rails', '3つの決済手段'), ('pilot', 'パイロット導入')],
-  'eyebrow': 'Aethel · 継続支払・債権ファイナンス基盤', 'by': 'æmeth 開発',
-  'h1': '継続的な支払契約から、資金調達できる債権へ。',
-  'lede': '与信審査・信用保証・資金供給・回収を独立した専門機関で分担し、資金を一切預からず継続的な支払契約を債権化します。',
-  'cta': '3つの決済手段を見る', 'cta2': 'パイロット導入',
-  'side_b': 'B2B 売掛債権、給与支払い・前払い、B2C 定期支払に対応。',
-  'side': '取引先契約、月次給与、家賃・学費・サブスクまで対象。専門機関が役割を分担し、資金は受取人の口座へ直接届きます。',
-  'hero_note': ['顧客資金の不保持', '5つの役割を独立分担', '銀行口座・USDC/EURC対応', '耐量子セキュリティ'],
+  'title': 'Aethel · 継続支払ストリーム債権とリスク構造化基盤',
+  'description': 'Aethel（エーテル）は、署名済み支払ストリームの発生額・支払済額を管理し、小口化・損失負担区分・信用保証・二次譲渡申請の検証に対応するオープンソース基盤です。',
+  'nav': [('roles', '構造化と役割'), ('lifecycle', 'ライフサイクル'), ('rails', '市場と決済'), ('pilot', 'パイロット')],
+  'eyebrow': 'Aethel · ストリーム債権・リスク構造化基盤', 'by': 'æmeth 開発',
+  'h1': '継続支払ストリームを、構造化できる債権へ。',
+  'lede': '発生額と支払済額を版管理し、小口単位・選択可能な損失階層・与信/保証/資金供給の証跡検証に対応。B2B・給与・B2C などへの応用を想定しています。',
+  'cta': '市場と決済を見る', 'cta2': 'パイロット導入',
+  'side_b': '想定用途：B2B 契約、給与債務、リース、サブスクリプション。',
+  'side': '小口債権単位、選択可能な損失区分（第一損失・同順位・超過損失）、任意の信用保証を独立した専門機関間で構造化します。',
+  'hero_note': ['署名済み支払ストリーム', '小口単位・損失区分', '二次譲渡引き渡し', '独自トークン不要'],
   'dg': {
-   's1_lbl': '01 · 当事者間の継続支払契約', 's1_sub': '支払側＋受取側 · 6ヶ月間の支払予定',
-   'ticks': ['M+1', 'M+2', 'M+3', 'M+4', 'M+5', 'M+6'],
-   's1_tag': '双方の電子署名 · 二重譲渡を自動防止', 's1_note': '合意した支払予定と改ざん不能な更新履歴',
-   's2_lbl': '02 · 専門機関ごとの独立承認', 's2_sub': '役割ごとに独立した署名鍵で承認',
+   's1_lbl': '01 · 署名済み支払ストリーム', 's1_sub': '想定用途 · B2B・給与・B2C',
+   's1_from': '支払側', 's1_to': '受取側', 's1_wave': '発生額・支払済額の推移 · t₀ → T',
+   's1_tag': '状態の版管理・再利用防止',
+   's1_note': '署名付き状態更新とイベント履歴の検証',
+   's2_lbl': '02 · 債権の小口化・リスク構造化', 's2_sub': '小口単位と選択可能な損失負担区分を設定',
    's2_items': [
-    ('与信審査', '有効期限つきの与信承認', '審査機関', 'blue'),
-    ('信用保証', '保証枠を確保 · 金額の非公開に対応', '保証機関', 'amber'),
-    ('資金供給', '契約元本の範囲内で資金を供給', '資金提供者', 'teal'),
+    ('超過損失層（Excess）', '先行損失を超える部分の負担区分', '任意区分', 'teal'),
+    ('同順位層（Pari Passu）', '同順位で損失を負担する区分', '任意区分', 'blue'),
+    ('第一損失層（First Loss）', '初期損失を吸収する負担区分', '任意区分', 'amber'),
    ],
-   's3_lbl': '03 · 口座間で直接決済',
-   's3_top': '選べる決済ルート', 's3_top_sub': 'USDC/EURC · zkFMI · 銀行',
-   's3_mid': '着金・決済を確認', 's3_mid_sub': '決済完了後にのみ記録を更新',
-   's3_ok': '完済 → 契約を正常終了', 's3_def': '未払い → 保証機関へ請求',
-   'cap': 'Aethel が記録するのは契約の承認状況と決済ステータスのみです。資金・保証枠・本人確認（KYC/KYB）情報は各金融機関・専門事業者の手元にとどまります。',
+   's2_note': '発行上限付き小口単位（TokenSeries）· 任意の保証枠',
+   's3_lbl': '03 · 譲渡・回収管理',
+   's3_top': '譲渡申請・市場引き渡し', 's3_top_sub': '相対 · QOMM · OCLOB · 外部市場',
+   's3_mid': '入金記録の照合', 's3_mid_sub': '入金・決済の証跡を検証',
+   's3_ok': '償還条件成立 → 消却申請', 's3_def': '不履行認定 → 保証請求',
+   'cap': 'Aethel は小口債権単位、任意の損失階層、保証契約を管理します。資産移転と売買の執行は、接続先の台帳・市場が担います。',
   },
   'dg_list': [
-   ('当事者間の継続支払契約', '支払側と受取側が合意した支払スケジュール（B2B・給与・B2C）に署名し、古い契約書の流用や二重の資金調達を防ぎます。'),
-   ('専門機関ごとの独立承認', '与信審査・信用保証・資金供給の各機関が、それぞれの担当範囲に限定した署名鍵で同じ契約を承認します。'),
-   ('口座間で直接決済', '資金の実行・回収・保証請求は、USDC/EURC・zkFMI・銀行口座での着金確認後にのみステータスが更新されます。'),
+   ('署名済み支払ストリーム', '権限を持つストリーム証明者が発生額・支払済額に署名し、B2B・給与・B2C 等の継続支払いを版管理します。'),
+   ('債権の小口化・リスク構造化', '発行上限付きの小口単位、選択可能な損失区分（第一損失・同順位・超過損失）、任意の保証枠を設定します。'),
+   ('譲渡・回収管理', '外部市場への譲渡引き渡し、返済回ごとの入金照合、証跡に基づく不履行認定と保証請求を検証します。'),
   ],
 
-  'roles_eb': '5つの独立した役割', 'roles_h2': '専門機関ごとに権限を分け、利益相反をなくす。',
-  'roles_p': '役割ごとに別の署名鍵を割り当て、審査・保証・資金供給・回収を厳密に分離します。1社で複数役割を兼務することも可能です。',
+  'roles_eb': '構造化と権限分離', 'roles_h2': '役割別に権限を付与された事業者が担う、5 つの業務工程。',
+  'roles_p': '6 種類の権限（ストリーム証明・与信・保証・資金供給・回収・資格発行）を署名鍵で分離します。',
   'roles': [
-   ('01', '契約内容の確認', '支払側・受取側双方の署名を確認し、二重登録を防ぎます。', 'blue'),
-   ('02', '与信審査', '特定の契約版に対して有効期限つきの与信承認を発行します。', 'blue'),
-   ('03', '信用保証', '保証枠の裏付け付きで損失補償を確約（金額の非公開にも対応）。', 'amber'),
-   ('04', '資金供給', '残元本を上限に融資・買取条件を提示し、過剰調達を防ぎます。', 'teal'),
-   ('05', '回収・サービシング', '入金・延滞・デフォルトを二重計上なく記録します。', 'teal'),
+   ('01', 'ストリーム証明', '権限を持つ StreamAttestor が版管理された状態に署名。同一台帳内の重複 ID を拒否します。', 'blue'),
+   ('02', '与信審査', 'CreditAssessor が対象債権に紐づく有効期限つきの与信判断に署名します。', 'blue'),
+   ('03', '損失区分・保証', '任意の第一損失・同順位・超過損失区分と、Guarantor の保証枠を設定します。', 'amber'),
+   ('04', '小口発行・資金供給', '上限付き TokenSeries を定義し、外部台帳向け SupplyIntent 生成と資金見積を検証します。', 'teal'),
+   ('05', '譲渡・回収管理', '譲渡制限と市場引き渡し、返済回ごとの入金照合、証跡に基づく不履行認定を管理します。', 'teal'),
   ],
-  'sor_title': 'データと資金の保管場所',
-  'sor_body': 'KYC/KYB はコンプライアンス事業者、資金と保証枠は銀行・カストディ口座に保管。Aethel は承認履歴とハッシュのみを記録します。',
+  'sor_title': '記録と資産の境界',
+  'sor_body': 'Aethel は債権状態、事業者の判断、保証、発行・回収証跡を記録します。資産残高と権利の正本は決済基盤が、本人確認原資料は資格確認事業者が管理します。',
 
-  'life_eb': '債権が動く5つのステップ', 'life_h2': '契約登録から完済・保証履行まで、5段階の明確なルール。',
-  'life_p': '必要な署名と着金確認が揃わない限り、次の段階へは進みません。',
+  'life_eb': '債権の 5 段階', 'life_h2': 'ストリーム登録から償還・保証請求までの 5 段階。',
+  'life_p': '必要な署名・上限条件・決済証跡が揃わない限り、次の段階へは進みません。',
   'stages': [
-   ('01', '契約の登録', '双方の署名を確認し、引受条件に沿って契約を登録。', '旧版流用・二重登録を防止。'),
-   ('02', '与信承認と保証', '期限内の与信承認と、必要に応じた保証枠を付与。', '期限切れ・無権限承認を防止。'),
-   ('03', '資金供給と発行', '元本内で条件確定し、着金確認後に債権を有効化。', '過剰調達・着金前発行を防止。'),
-   ('04', '回収管理', '定期入金・延滞・遅延解消を順次記録。', '二重計上・権限外更新を防止。'),
-   ('05', '完済・保証請求', '全額入金でクローズ、不払い確定で保証請求へ。', '未確認請求・早期解除を防止。'),
+   ('01', 'ストリーム登録', '証明者署名済みの発生額・支払済額を記録。', '台帳内の重複 ID を拒否。'),
+   ('02', 'リスク構造化', '与信判断・損失区分・保証枠を付与。', '期限切れ・失効鍵を拒否。'),
+   ('03', '発行承認・資金化', '資金見積を検証し、上限内の発行指図を生成。', '上限超過の発行を拒否。'),
+   ('04', '譲渡・入金照合', '市場への譲渡引き渡しと返済回ごとの照合を実行。', '譲渡制限の適合性を確認。'),
+   ('05', '償還・保証請求', '完済で消却申請、不履行時は全額保証遷移を検証。', '決済証跡のない請求を拒否。'),
   ],
 
-  'rail_eb': '3つの決済手段', 'rail_h2': 'いまお使いの銀行口座にも、ステーブルコインにも対応。',
-  'rail_p': '契約の承認管理と送金ルートを分離し、業務に合う決済手段を選べます。',
+  'rail_eb': '流通市場と決済インフラ', 'rail_h2': '取引市場や決済レールから独立したポート構造。',
+  'rail_p': '債権の業務状態管理を、外部の取引市場や決済基盤から明確に切り離しています。',
   'rails': [
-   ('USDC・EURC カストディ口座決済', 'Ethereum / Avalanche / Base', '残高ゼロの決済コントラクト経由で、カストディ口座間を直接決済します。', 'zkfmi.com で口座決済を見る', ZK + 'ja/#netting', 'amber'),
-   ('zkFMI 機密決済ネットワーク', '取引非公開 · 耐量子暗号', '金額・料率・保証額を伏せたまま、zkFMI 上で決済と保証枠確保を完結します。', 'zkFMI の技術を見る', ZK + 'ja/technology.html', 'blue'),
-   ('既存の銀行口座・ERP 連携', 'ブロックチェーン不要', '銀行・カストディアン署名済みの着金・保証確認データで決済を確定します。', 'GitHub で仕様を見る', REPO, 'teal'),
+   ('zkFMI ホスト・市場連携', 'DeFMI · DeCCP · 市場引き渡し', 'DeFMI 専用ホストが債権発行と全額保証決済を検証。二次流通は相対・QOMM・OCLOB・外部市場へ引き渡します。', 'zkFMI の技術を見る', ZK + 'ja/technology.html', 'blue'),
+   ('USDC・EURC EVM アダプター', 'DeCCP 側の独立アダプター', 'DeCCP が EVM ステーブルコイン決済アダプターを提供。Aethel の資金供給・返済との接続にはアプリ連携が必要です。', 'zkfmi.com で EVM 連携を見る', ZK + 'ja/#netting', 'amber'),
+   ('署名証跡レール（銀行・ERP）', '運営者署名による証跡検証', '信頼する運営者が発行する予約・決済確認の署名を検証します。銀行・ERP 接続は導入先ごとに実装します。', 'GitHub で仕様を見る', REPO, 'teal'),
   ],
   'ports': [
-   ('決済完了の確認（Settlement）', '選択した決済ルート上の保証枠有効性と実際の着金を確認します。'),
-   ('参加資格の確認（Eligibility）', 'KYC/KYB 生データを保存せず、役割ごとの適格性のみを確認します。'),
+   ('SettlementRail ポート', '保証枠の裏付けと、発行・解除・保証請求の決済証跡を検証します。'),
+   ('QualificationPort ポート', '実名を Aethel に保存せず、DeKYX または発行者署名で役割ごとの適格性を確認します。'),
   ],
 
-  'pilot_eb': 'パイロット導入', 'pilot_h2': 'テスト環境で、役割分担と決済連携を一通り試す。',
-  'pilot_p': '本番接続前に、権限分離・エラー防止・決済連携を安全に検証できます。',
+  'pilot_eb': 'パイロット導入', 'pilot_h2': '管理された検証環境で、構造化とポート連携を試す。',
+  'pilot_p': '合成データを用いて、権限分離・損失区分・上限管理・レール連携を検証できます。',
   'steps': [
-   ('01 · 役割ごとに鍵を分ける', '審査・保証・資金供給・回収に独立した署名鍵を発行します。'),
-   ('02 · 通常・異常系を検証', '登録から完済までと、期限切れ・重複のブロック動作を確認します。'),
-   ('03 · テスト決済ルート接続', 'USDC/EURC テストネット、zkFMI、または銀行サンドボックスで試します。'),
+   ('01 · ストリームを構造化', 'テスト用ストリームに小口単位・損失区分・保証枠を設定します。'),
+   ('02 · 検証ルールを確認', '発行承認・入金照合・譲渡引き渡しと、不正遷移の拒否を確認します。'),
+   ('03 · テストレールへ接続', 'DeFMI 専用ホスト、署名証跡テストレール、独自アダプターで検証します。'),
   ],
   'pilot_a': 'zkFMI パイロット案内', 'pilot_b': 'パイロット手順書（GitHub）', 'pilot_c': 'GitHub リポジトリ',
-  'gate_h3': 'オープンソースと第三者監査',
-  'gate_p': '独自トークンなし・資金不保持のオープンソース（Rust）。検証は匿名データとテスト環境限定で、本番前に第三者監査を実施します。',
+  'gate_h3': '研究段階・監査方針',
+  'gate_p': '検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、導入には法域ごとの法的・運用評価が必要です。',
 
-  'f_tag': '継続的な支払契約を、資金調達できる債権へ。',
+  'f_tag': '継続支払ストリーム債権とリスク構造化基盤。',
   'f_note': 'Aethel 開発元:',
   'skip': '本文へ移動', 'lang': 'EN', 'lang_href': '../', 'lang_code': 'en', 'navlabel': 'メイン',
  },
@@ -202,36 +206,49 @@ def diagram(d):
     g = d['dg']
     W, H = 1160, 392
     o = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(g["cap"])}">']
-    # Panel 1: Signed Payment Stream
+    # Panel 1: Real-Time Continuous Payment Stream
     o.append('<rect class="panel" x="0" y="0" width="336" height="324" rx="14"/>')
     o.append(f'<text class="t-lbl" x="24" y="34">{escape(g["s1_lbl"])}</text>')
     o.append(f'<text class="t-id" x="24" y="58">{escape(g["s1_sub"])}</text>')
-    heights = [46, 60, 42, 74, 56, 68]
-    base = 208
-    o.append(f'<path class="axis" d="M24 {base} H312"/>')
-    for i, (h, t) in enumerate(zip(heights, g['ticks'])):
-        x = 34 + i * 46
-        o.append(f'<rect class="bar" x="{x}" y="{base - h}" width="28" height="{h}" rx="3"/>')
-        o.append(f'<text class="tick" x="{x + 14}" y="{base + 18}" text-anchor="middle">{escape(t)}</text>')
-    o.append('<rect class="tag" x="24" y="244" width="288" height="26" rx="6"/>')
-    o.append(f'<text class="tag-t" x="36" y="261">{escape(g["s1_tag"])}</text>')
+    # Payer -> Continuous Stream Wave -> Payee
+    o.append('<rect class="card" x="24" y="84" width="76" height="34" rx="7"/>')
+    o.append(f'<text class="t-ttl" x="62" y="106" text-anchor="middle" style="font-size:12.5px">{escape(g["s1_from"])}</text>')
+    o.append('<rect class="card" x="236" y="84" width="76" height="34" rx="7"/>')
+    o.append(f'<text class="t-ttl" x="274" y="106" text-anchor="middle" style="font-size:12.5px">{escape(g["s1_to"])}</text>')
+    o.append('<path class="arrow-teal" d="M106 101 H228 m-7 -5 l7 5 l-7 5"/>')
+    # Live continuous waveform + shaded stream flow
+    o.append('<path d="M24 202 L24 174 C56 154, 88 184, 120 162 C152 140, 184 176, 216 152 C248 134, 280 158, 312 142 L312 202 Z" fill="var(--blue-soft)"/>')
+    o.append('<path d="M24 174 C56 154, 88 184, 120 162 C152 140, 184 176, 216 152 C248 134, 280 158, 312 142" fill="none" stroke="var(--blue)" stroke-width="2.2"/>')
+    for cx, cy in [(68, 167), (120, 162), (172, 161), (224, 148), (276, 149)]:
+        o.append(f'<circle cx="{cx}" cy="{cy}" r="3.5" fill="var(--blue)"/>')
+    o.append('<path class="axis" d="M24 202 H312"/>')
+    o.append(f'<text class="tick" x="168" y="220" text-anchor="middle">{escape(g["s1_wave"])}</text>')
+    o.append('<rect class="tag" x="24" y="242" width="288" height="26" rx="6"/>')
+    o.append(f'<text class="tag-t" x="36" y="259">{escape(g["s1_tag"])}</text>')
     o.append(f'<text class="t-mute" x="24" y="298">{escape(g["s1_note"])}</text>')
-    # Arrow 1
+
+    # Arrow 1 -> Fan into 3 Derivative / Tranche Layers
     o.append('<path class="arrow" d="M344 162 H390 m-8 -6 l8 6 l-8 6"/>')
-    # Panel 2: Scoped Multi-Provider Receivable
+
+    # Panel 2: Derivative & Tranche Structuring
     o.append('<rect class="panel" x="402" y="0" width="380" height="324" rx="14"/>')
     o.append(f'<text class="t-lbl" x="426" y="34">{escape(g["s2_lbl"])}</text>')
     o.append(f'<text class="t-id" x="426" y="58">{escape(g["s2_sub"])}</text>')
     for i, (name, sub, who, cls) in enumerate(g['s2_items']):
-        y = 84 + i * 74
-        o.append(f'<rect class="att-{cls}" x="426" y="{y}" width="332" height="60" rx="9"/>')
-        o.append(f'<circle class="c-{cls}" cx="446" cy="{y + 30}" r="5"/>')
-        o.append(f'<text class="t-ttl" x="462" y="{y + 24}" style="font-size:14px">{escape(name)}</text>')
-        o.append(f'<text class="t-sm" x="462" y="{y + 44}">{escape(sub)}</text>')
-        o.append(f'<text class="sig" x="746" y="{y + 24}" text-anchor="end">{escape(who)}</text>')
+        y = 80 + i * 68
+        stroke = 'var(--blue)' if i == 0 else 'var(--line-2)'
+        o.append(f'<rect x="426" y="{y}" width="332" height="56" rx="9" fill="#fff" stroke="{stroke}" stroke-width="1.2"/>')
+        bar_fill = 'var(--blue)' if i == 0 else ('var(--ink-2)' if i == 1 else 'var(--line-2)')
+        o.append(f'<rect x="426" y="{y}" width="6" height="56" rx="3" fill="{bar_fill}"/>')
+        o.append(f'<text class="t-ttl" x="446" y="{y + 23}" style="font-size:13.5px">{escape(name)}</text>')
+        o.append(f'<text class="t-sm" x="446" y="{y + 42}">{escape(sub)}</text>')
+        o.append(f'<text class="sig" x="744" y="{y + 23}" text-anchor="end">{escape(who)}</text>')
+    o.append(f'<text class="t-mute" x="426" y="302">{escape(g["s2_note"])}</text>')
+
     # Arrow 2
     o.append('<path class="arrow" d="M790 162 H836 m-8 -6 l8 6 l-8 6"/>')
-    # Panel 3: Verified Rail Settlement
+
+    # Panel 3: Secondary Circulation & Live Waterfall
     o.append('<rect class="panel" x="848" y="0" width="312" height="324" rx="14"/>')
     o.append(f'<text class="t-lbl" x="872" y="34">{escape(g["s3_lbl"])}</text>')
     o.append('<rect class="card" x="872" y="56" width="264" height="62" rx="8"/>')
