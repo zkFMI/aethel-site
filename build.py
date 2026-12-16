@@ -30,6 +30,10 @@ def wm():
     return f'<span class="wm">{MARK}aethel</span>'
 
 
+def phr(s):
+    return escape(s).replace('||', '<br>').replace('|', '<wbr>').replace('~', '&nbsp;')
+
+
 COPY = {
  'en': {
   'title': 'Aethel · Payment-Stream Receivables & Risk Structuring',
@@ -120,10 +124,10 @@ COPY = {
   'description': 'Aethel（エーテル）は、署名済み支払ストリームの発生額・支払済額を管理し、小口化・損失負担区分・信用保証・二次譲渡申請の検証に対応するオープンソース基盤です。',
   'nav': [('roles', '構造化と役割'), ('lifecycle', 'ライフサイクル'), ('rails', '市場と決済'), ('pilot', 'パイロット')],
   'eyebrow': 'Aethel · ストリーム債権・リスク構造化基盤', 'by': 'æmeth 開発',
-  'h1': '継続支払ストリームを、構造化できる債権へ。',
-  'lede': '発生額と支払済額を版管理し、小口単位・選択可能な損失階層・与信/保証/資金供給の証跡検証に対応。B2B・給与・B2C などへの応用を想定しています。',
+  'h1': '継続支払ストリームを、||構造化できる|債権へ。',
+  'lede': '発生額と|支払済額を|版管理し、|小口単位・|選択可能な|損失階層・|与信/保証/資金供給の|証跡検証に対応。|B2B・給与・B2C~などへの|応用を想定しています。',
   'cta': '市場と決済を見る', 'cta2': 'パイロット導入',
-  'side_b': '想定用途：B2B 契約、給与債務、リース、サブスクリプション。',
+  'side_b': '想定用途：|B2B~契約、|給与債務、|リース、|サブスクリプション。',
   'side': '小口債権単位、選択可能な損失区分（第一損失・同順位・超過損失）、任意の信用保証を独立した専門機関間で構造化します。',
   'hero_note': ['署名済み支払ストリーム', '小口単位・損失区分', '二次譲渡引き渡し', '独自トークン不要'],
   'dg': {
@@ -150,49 +154,49 @@ COPY = {
    ('譲渡・回収管理', '外部市場への譲渡引き渡し、返済回ごとの入金照合、証跡に基づく不履行認定と保証請求を検証します。'),
   ],
 
-  'roles_eb': '構造化と権限分離', 'roles_h2': '役割別に権限を付与された事業者が担う、5 つの業務工程。',
+  'roles_eb': '構造化と権限分離', 'roles_h2': '役割別に|権限を付与された|事業者が担う、|5~つの|業務工程。',
   'roles_p': '6 種類の権限（ストリーム証明・与信・保証・資金供給・回収・資格発行）を署名鍵で分離します。',
   'roles': [
-   ('01', 'ストリーム証明', '権限を持つ StreamAttestor が版管理された状態に署名。同一台帳内の重複 ID を拒否します。', 'blue'),
-   ('02', '与信審査', 'CreditAssessor が対象債権に紐づく有効期限つきの与信判断に署名します。', 'blue'),
-   ('03', '損失区分・保証', '任意の第一損失・同順位・超過損失区分と、Guarantor の保証枠を設定します。', 'amber'),
-   ('04', '小口発行・資金供給', '上限付き TokenSeries を定義し、外部台帳向け SupplyIntent 生成と資金見積を検証します。', 'teal'),
-   ('05', '譲渡・回収管理', '譲渡制限と市場引き渡し、返済回ごとの入金照合、証跡に基づく不履行認定を管理します。', 'teal'),
+   ('01', 'ストリーム|証明', '権限を持つ StreamAttestor が版管理された状態に署名。同一台帳内の重複 ID を拒否します。', 'blue'),
+   ('02', '与信|審査', 'CreditAssessor が対象債権に紐づく有効期限つきの与信判断に署名します。', 'blue'),
+   ('03', '損失区分・|保証', '任意の第一損失・同順位・超過損失区分と、Guarantor の保証枠を設定します。', 'amber'),
+   ('04', '小口発行・|資金供給', '上限付き TokenSeries を定義し、外部台帳向け SupplyIntent 生成と資金見積を検証します。', 'teal'),
+   ('05', '譲渡・|回収管理', '譲渡制限と市場引き渡し、返済回ごとの入金照合、証跡に基づく不履行認定を管理します。', 'teal'),
   ],
   'sor_title': '記録と資産の境界',
   'sor_body': 'Aethel は債権状態、事業者の判断、保証、発行・回収証跡を記録します。資産残高と権利の正本は決済基盤が、本人確認原資料は資格確認事業者が管理します。',
 
-  'life_eb': '債権の 5 段階', 'life_h2': 'ストリーム登録から償還・保証請求までの 5 段階。',
+  'life_eb': '債権の 5 段階', 'life_h2': 'ストリーム登録から|償還・保証請求までの|5~段階。',
   'life_p': '必要な署名・上限条件・決済証跡が揃わない限り、次の段階へは進みません。',
   'stages': [
-   ('01', 'ストリーム登録', '証明者署名済みの発生額・支払済額を記録。', '台帳内の重複 ID を拒否。'),
-   ('02', 'リスク構造化', '与信判断・損失区分・保証枠を付与。', '期限切れ・失効鍵を拒否。'),
-   ('03', '発行承認・資金化', '資金見積を検証し、上限内の発行指図を生成。', '上限超過の発行を拒否。'),
-   ('04', '譲渡・入金照合', '市場への譲渡引き渡しと返済回ごとの照合を実行。', '譲渡制限の適合性を確認。'),
-   ('05', '償還・保証請求', '完済で消却申請、不履行時は全額保証遷移を検証。', '決済証跡のない請求を拒否。'),
+   ('01', 'ストリーム|登録', '証明者署名済みの発生額・支払済額を記録。', '台帳内の重複 ID を拒否。'),
+   ('02', 'リスク|構造化', '与信判断・損失区分・保証枠を付与。', '期限切れ・失効鍵を拒否。'),
+   ('03', '発行承認・|資金化', '資金見積を検証し、上限内の発行指図を生成。', '上限超過の発行を拒否。'),
+   ('04', '譲渡・|入金照合', '市場への譲渡引き渡しと返済回ごとの照合を実行。', '譲渡制限の適合性を確認。'),
+   ('05', '償還・|保証請求', '完済で消却申請、不履行時は全額保証遷移を検証。', '決済証跡のない請求を拒否。'),
   ],
 
-  'rail_eb': '流通市場と決済インフラ', 'rail_h2': '取引市場や決済レールから独立したポート構造。',
+  'rail_eb': '流通市場と決済インフラ', 'rail_h2': '取引市場や|決済レールから|独立した|ポート構造。',
   'rail_p': '債権の業務状態管理を、外部の取引市場や決済基盤から明確に切り離しています。',
   'rails': [
-   ('zkFMI ホスト・市場連携', 'DeFMI · DeCCP · 市場引き渡し', 'DeFMI 専用ホストが債権発行と全額保証決済を検証。二次流通は相対・QOMM・OCLOB・外部市場へ引き渡します。', 'zkFMI の技術を見る', ZK + 'ja/technology.html', 'blue'),
-   ('USDC・EURC EVM アダプター', 'DeCCP 側の独立アダプター', 'DeCCP が EVM ステーブルコイン決済アダプターを提供。Aethel の資金供給・返済との接続にはアプリ連携が必要です。', 'zkfmi.com で EVM 連携を見る', ZK + 'ja/#netting', 'amber'),
-   ('署名証跡レール（銀行・ERP）', '運営者署名による証跡検証', '信頼する運営者が発行する予約・決済確認の署名を検証します。銀行・ERP 接続は導入先ごとに実装します。', 'GitHub で仕様を見る', REPO, 'teal'),
+   ('zkFMI~ホスト・|市場連携', 'DeFMI · DeCCP · 市場引き渡し', 'DeFMI 専用ホストが債権発行と全額保証決済を検証。二次流通は相対・QOMM・OCLOB・外部市場へ引き渡します。', 'zkFMI の技術を見る', ZK + 'ja/technology.html', 'blue'),
+   ('USDC・EURC~EVM~|アダプター', 'DeCCP 側の独立アダプター', 'DeCCP が EVM ステーブルコイン決済アダプターを提供。Aethel の資金供給・返済との接続にはアプリ連携が必要です。', 'zkfmi.com で EVM 連携を見る', ZK + 'ja/#netting', 'amber'),
+   ('署名証跡レール|（銀行・ERP）', '運営者署名による証跡検証', '信頼する運営者が発行する予約・決済確認の署名を検証します。銀行・ERP 接続は導入先ごとに実装します。', 'GitHub で仕様を見る', REPO, 'teal'),
   ],
   'ports': [
    ('SettlementRail ポート', '保証枠の裏付けと、発行・解除・保証請求の決済証跡を検証します。'),
    ('QualificationPort ポート', '実名を Aethel に保存せず、DeKYX または発行者署名で役割ごとの適格性を確認します。'),
   ],
 
-  'pilot_eb': 'パイロット導入', 'pilot_h2': '管理された検証環境で、構造化とポート連携を試す。',
+  'pilot_eb': 'パイロット導入', 'pilot_h2': '管理された|検証環境で、|構造化と|ポート連携を試す。',
   'pilot_p': '合成データを用いて、権限分離・損失区分・上限管理・レール連携を検証できます。',
   'steps': [
-   ('01 · ストリームを構造化', 'テスト用ストリームに小口単位・損失区分・保証枠を設定します。'),
-   ('02 · 検証ルールを確認', '発行承認・入金照合・譲渡引き渡しと、不正遷移の拒否を確認します。'),
-   ('03 · テストレールへ接続', 'DeFMI 専用ホスト、署名証跡テストレール、独自アダプターで検証します。'),
+   ('01~·~ストリームを|構造化', 'テスト用ストリームに小口単位・損失区分・保証枠を設定します。'),
+   ('02~·~検証ルールを|確認', '発行承認・入金照合・譲渡引き渡しと、不正遷移の拒否を確認します。'),
+   ('03~·~テストレールへ|接続', 'DeFMI 専用ホスト、署名証跡テストレール、独自アダプターで検証します。'),
   ],
   'pilot_a': 'zkFMI パイロット案内', 'pilot_b': 'パイロット手順書（GitHub）', 'pilot_c': 'GitHub リポジトリ',
-  'gate_h3': '研究段階・監査方針',
+  'gate_h3': '研究段階・|監査方針',
   'gate_p': '検証環境向けの研究段階のソフトウェアです。実資産を投入しないでください。本番利用に向けた独立セキュリティ監査は未完了であり、導入には法域ごとの法的・運用評価が必要です。',
 
   'f_tag': '継続支払ストリーム債権とリスク構造化基盤。',
@@ -282,17 +286,17 @@ def render(lang):
     nav = ''.join(f'<a href="#{k}">{escape(v)}</a>' for k, v in d['nav'])
     hero_note = ''.join(f'<span>{escape(s)}</span>' for s in d['hero_note'])
     dg_list = ''.join(f'<li><span class="kicker">0{i}</span><b>{escape(t)}</b><p>{escape(b)}</p></li>' for i, (t, b) in enumerate(d['dg_list'], 1))
-    roles = ''.join(f'<article class="cardx {cls}"><span class="num">{n}</span><h3>{escape(t)}</h3><p>{escape(b)}</p></article>' for n, t, b, cls in d['roles'])
+    roles = ''.join(f'<article class="cardx {cls}"><span class="num">{n}</span><h3>{phr(t)}</h3><p>{escape(b)}</p></article>' for n, t, b, cls in d['roles'])
     stages = ''.join(
-        f'<li><span class="num">{escape(n)}</span><h3>{escape(t)}</h3><p>{escape(b)}</p>'
+        f'<li><span class="num">{escape(n)}</span><h3>{phr(t)}</h3><p>{escape(b)}</p>'
         f'<div class="ref">{escape(ref)}</div></li>'
         for n, t, b, ref in d['stages'])
     rails = ''.join(
-        f'<article class="cardx {cls}"><span class="kicker">{escape(sub)}</span><h3>{escape(t)}</h3><p>{escape(b)}</p>'
+        f'<article class="cardx {cls}"><span class="kicker">{escape(sub)}</span><h3>{phr(t)}</h3><p>{escape(b)}</p>'
         f'<a class="more" href="{href}">{escape(link)} <span class="arr">↗</span></a></article>'
         for t, sub, b, link, href, cls in d['rails'])
     ports = ''.join(f'<div class="port"><b>{escape(n)}</b><p>{escape(q)}</p></div>' for n, q in d['ports'])
-    steps = ''.join(f'<article class="cardx"><h3>{escape(t)}</h3><p>{escape(b)}</p></article>' for t, b in d['steps'])
+    steps = ''.join(f'<article class="cardx"><h3>{phr(t)}</h3><p>{escape(b)}</p></article>' for t, b in d['steps'])
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -329,11 +333,11 @@ def render(lang):
 <div class="hero-grid">
 <div>
 <p class="eyebrow">{escape(d['eyebrow'])} <span class="by">· <a href="{aemeth}">{escape(d['by'])}</a></span></p>
-<h1>{escape(d['h1'])}</h1>
-<p class="lede">{escape(d['lede'])}</p>
+<h1>{phr(d['h1'])}</h1>
+<p class="lede">{phr(d['lede'])}</p>
 <div class="actions"><a class="btn primary" href="#rails">{escape(d['cta'])} <span class="arr">↓</span></a><a class="btn" href="#pilot">{escape(d['cta2'])} <span class="arr">↓</span></a></div>
 </div>
-<div class="hero-side"><b>{escape(d['side_b'])}</b>{escape(d['side'])}</div>
+<div class="hero-side"><b>{phr(d['side_b'])}</b>{escape(d['side'])}</div>
 </div>
 <div class="diagram">{diagram(d)}</div>
 <ol class="diagram-list">{dg_list}</ol>
@@ -341,27 +345,27 @@ def render(lang):
 </div></section>
 
 <section class="section" id="roles"><div class="wrap">
-<div class="head"><p class="eyebrow">{escape(d['roles_eb'])}</p><div><h2>{escape(d['roles_h2'])}</h2><p>{escape(d['roles_p'])}</p></div></div>
+<div class="head"><p class="eyebrow">{escape(d['roles_eb'])}</p><div><h2>{phr(d['roles_h2'])}</h2><p>{escape(d['roles_p'])}</p></div></div>
 <div class="roles-grid">{roles}</div>
 <div class="sor-strip"><b>{escape(d['sor_title'])}</b><p>{escape(d['sor_body'])}</p></div>
 </div></section>
 
 <section class="section night" id="lifecycle"><div class="wrap">
-<div class="head"><p class="eyebrow">{escape(d['life_eb'])}</p><div><h2>{escape(d['life_h2'])}</h2><p>{escape(d['life_p'])}</p></div></div>
+<div class="head"><p class="eyebrow">{escape(d['life_eb'])}</p><div><h2>{phr(d['life_h2'])}</h2><p>{escape(d['life_p'])}</p></div></div>
 <ol class="stages">{stages}</ol>
 </div></section>
 
 <section class="section" id="rails"><div class="wrap">
-<div class="head"><p class="eyebrow">{escape(d['rail_eb'])}</p><div><h2>{escape(d['rail_h2'])}</h2><p>{escape(d['rail_p'])}</p></div></div>
+<div class="head"><p class="eyebrow">{escape(d['rail_eb'])}</p><div><h2>{phr(d['rail_h2'])}</h2><p>{escape(d['rail_p'])}</p></div></div>
 <div class="rails">{rails}</div>
 <div class="ports">{ports}</div>
 </div></section>
 
 <section class="section bg-2" id="pilot"><div class="wrap">
-<div class="head"><p class="eyebrow">{escape(d['pilot_eb'])}</p><div><h2>{escape(d['pilot_h2'])}</h2><p>{escape(d['pilot_p'])}</p></div></div>
+<div class="head"><p class="eyebrow">{escape(d['pilot_eb'])}</p><div><h2>{phr(d['pilot_h2'])}</h2><p>{escape(d['pilot_p'])}</p></div></div>
 <div class="cards">{steps}</div>
 <div class="actions pilot-actions"><a class="btn primary" href="{zk}#pilot">{escape(d['pilot_a'])} <span class="arr">↗</span></a><a class="btn" href="{POC}">{escape(d['pilot_b'])} <span class="arr">↗</span></a><a class="btn" href="{REPO}">{escape(d['pilot_c'])} <span class="arr">↗</span></a></div>
-<div class="gate"><h3>{escape(d['gate_h3'])}</h3><p>{escape(d['gate_p'])}</p></div>
+<div class="gate"><h3>{phr(d['gate_h3'])}</h3><p>{escape(d['gate_p'])}</p></div>
 </div></section>
 </main>
 
